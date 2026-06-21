@@ -1,0 +1,11 @@
+...........................CHINESE CUISINE................................
+1.  Chicken chowmein..........................()
+2.  Hot and sour soup.........................()
+3.  Chicken corn soup.........................()
+4.  Chicken Honey Wings.......................()
+5.  Chinese rice..............................()
+6.  Singaporean rice..........................()
+7.  Sweet and Sour Chicken....................()
+8.  Sweet and Sour Prawns.....................()
+9.  Chicken with Lime.........................()
+10. Manchurian................................()

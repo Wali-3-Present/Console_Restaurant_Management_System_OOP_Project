@@ -1,0 +1,823 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp40
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("\t\t\t\nRESTAURANT MANAGEMENT SYSTEM\n");
+            menu b = new menu();
+            string z = "";
+            int sum = 0;
+            int later_number = 0;
+            
+            string selection;
+            do
+            {
+                Console.WriteLine("_____________________________________________________________________________________________________________________");
+                Console.WriteLine("     |1. Cuisine List|                |2. Add order to cart|           |3. Cart|");
+                Console.WriteLine("     |4. Remove order from cart|      |5. Print bill|                  |6. Exit|");
+                Console.WriteLine("_____________________________________________________________________________________________________________________");
+                Console.Write(" Enter your choice : ");
+                selection = Console.ReadLine();
+                switch (selection)
+                {
+
+                    case "1":
+                        b.printCuisineList();
+                        Console.Write(" Please choose a cuisine : ");
+                        z = Console.ReadLine();       //user input choice of cuisine
+                        b.cuisineSelect(z);
+                        break;
+                    case "2":
+                        Console.WriteLine(" Please type done when you finish ordering\n");
+                        do
+                        {
+
+                            b.order = Console.ReadLine();  //Taking user input
+
+                            if (b.order == "done")
+                            {
+                                break;
+                            }
+
+                            try
+                            {
+                                string check_order = b.order;
+                                Convert.ToInt32(check_order);
+
+                                b.orderPrice(z, b.order, b.price);
+                                b.orderName(z, b.order, b.later_order);
+                                later_number = Convert.ToInt32(b.later_order);
+
+                                if ((b.order != null) && (b.price != 0))
+                                {
+                                    b.temp_order[b.num] = b.order;
+                                    b.temp_price[b.num] = b.price;
+                                    b.later_order_temp[b.num] = later_number;
+                                    Console.WriteLine(" You order " + b.order);
+                                    b.num++;
+                                }
+                                else
+                                {
+                                    continue;
+                                }
+                            }
+                            catch (Exception e)
+                            {
+                                //Console.WriteLine(" This reason is " + e);
+                                Console.WriteLine(" Please enter valid food item option!");
+                            }
+
+
+                        } while (true);
+                        for (int i = 0; i <= b.temp_order.Length - 1; i++)
+                        {
+                            if (b.temp_order[i] != null)
+                            {
+                                sum += b.temp_price[i];
+                            }
+                        }
+
+                        break;
+
+                    case "3":
+
+                        for (int i = 0; i <= b.temp_order.Length - 1; i++)
+                        {
+                            if (b.temp_order[i] != null)
+                            {
+                                sum += b.temp_price[i];
+                            }
+                        }
+                        if (sum != 0)
+                        {
+                            Console.WriteLine(" YOUR CART");
+                            for (int i = 0; i <= b.temp_order.Length - 1; i++)
+                            {
+                                if (b.temp_order[i] != null)
+                                {
+                                    Console.WriteLine("Your order : " + b.temp_order[i] + " food item price " + b.temp_price[i]);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine(" CART IS EMPTY");
+                        }
+                        break;
+
+                    case "4":
+                        for (int i = 0; i <= b.temp_order.Length - 1; i++)
+                        {
+                            if (b.temp_order[i] != null)
+                            {
+                                sum += b.temp_price[i];
+                            }
+                        }
+                        if (sum != 0)
+                        {
+                            Console.WriteLine("\n Please type done when you finish removing food item\n");
+                            do
+                            {
+                                b.order = Console.ReadLine();
+                                if (b.order == "done")
+                                {
+                                    break;
+                                }
+                                try
+                                {
+                                    string check = b.order;
+
+                                    b.removen = Convert.ToInt32(check);
+
+                                    b.orderRemove(b.temp_order, b.temp_price, b.later_order_temp, b.removen);
+                                }
+                                catch (Exception e)
+                                {
+                                    //Console.WriteLine(" The reason is " + e);
+                                    Console.WriteLine(" Please enter a valid food item option!");
+                                }
+
+                            } while (true);
+
+                        }
+                        else
+                        {
+                            Console.WriteLine(" First order something then remove food item");
+                        }
+
+                        break;
+
+                    case "5":
+                        if (sum != 0)
+                        {
+                            Customer customerName = new Employee();
+                            b.startCustomer(customerName);
+
+                            Console.Write(" Enter Your Name : ");
+                            string name = Console.ReadLine();
+                            bool checkCustomer = customerName.setName(name);
+                            if (!checkCustomer)
+                            {
+                                while (!(checkCustomer = customerName.setName(name)))
+                                {
+                                    Console.Write(" Please Enter appropriate name : ");
+                                    name = Console.ReadLine();
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine(" Customer Name : " + customerName.getName());
+                            }
+
+                            Console.WriteLine(" Enter Your Phone Number : ");
+                            string phoneNumber = Console.ReadLine();
+                            //do
+                            //{
+                            //    try
+                            //    {
+                            //        phoneNumber = Convert.ToInt32(Console.ReadLine());
+                            //        break;
+                            //    }
+                            //    catch(Exception e)
+                            //    {
+                            //        Console.WriteLine(" The error reason : " + e);
+                            //        Console.Write(" Please Enter appropriate phone number : ");
+                            //    }
+                            //    phoneNumber = Convert.ToInt32(Console.ReadLine());
+
+                            //} while (true);
+
+                            bool checkPhone = customerName.setPhone(phoneNumber);
+                            if(!checkPhone)
+                            {
+                                while (!(checkPhone = customerName.setPhone(phoneNumber)))
+                                {
+                                    Console.Write(" Enter appropriate phone number : ");
+                                    phoneNumber = Console.ReadLine();
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine(" Customer Phone Number : " + customerName.getPhone());
+                            }
+                            //string phoneNumber = Console.ReadLine();
+                            Employee number = new Employee();
+                            b.startEmployee(number);
+                            number.waiter++;
+                            number.empNum(number.waiter);
+                            //number.waiter++;
+
+                            Console.WriteLine(" Your bill");
+                            b.printBill(b.temp_order, b.temp_price);
+
+                        }                       
+                        break;
+
+                    case "6":
+                        Console.WriteLine(" Exit");
+                        break;
+
+                    default:
+                        Console.WriteLine(" Please enter valid choice!");
+                        break;
+                }
+            } while (selection != "6");
+
+            Console.ReadLine();
+        }
+    }
+}
+//-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+class menu
+    {
+        public string path = "C:/oop/oop/data.txt";
+        public string pathbill = "C:/oop/oop/bill.txt";  //pathbill for bill
+        public string path1 = "C:/oop/oop/pak.txt";      //path1 is pakistani cuisine
+        public string path2 = "C:/oop/oop/indian.txt";   //path2 is indian cuisine
+        public string path3 = "C:/oop/oop/CHINESE.txt";  //path3 is chinese cuisine
+        public string path4 = "C:/oop/oop/italian.txt";  //path4 is italian cuisine
+        public string path5 = "C:/oop/oop/turkish.txt";  //path5 is turkish cuisine
+
+        public string cuisine;
+        public string order;
+        public string later_order;
+        public int price;
+        public string[] temp_order;
+        public int[] temp_price;
+        public int[] later_order_temp;
+        public int removen;
+        public double bill;
+        public int num;
+        //public TakeOrder to;
+        public Customer cu;
+        public Employee em;
+
+        public menu()
+        {
+            temp_order = new string[100];
+            temp_price = new int[100];
+            later_order_temp = new int[100];
+            removen = 0;
+            price = 0;
+            num = 0;
+            bill = 0;
+            order = "food name";
+            later_order = "for later checking";
+            //File.ReadAllText(path);
+            //printCuisineList();
+        }
+
+        //public void startOrder(TakeOrder to1)
+        //{
+        //    to = to1;
+        //}
+        public void startCustomer(Customer cu1)
+        {
+            cu = cu1;
+        }
+        public void startEmployee(Employee em1)
+        {
+            em = em1;
+        }
+
+        public void printCuisineList()
+        {
+            string[] line = File.ReadAllLines(path);
+            for (int i = 0; i <= line.Length - 1; i++)
+            {
+                Console.WriteLine(line[i]);
+            }
+
+        }
+
+        public void cuisineSelect(string a)
+        {
+            this.cuisine = a;
+            if (a == "1")
+            {
+
+                Console.WriteLine(File.ReadAllText(path1));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+
+            }
+            else if (a == "2")
+            {
+                Console.WriteLine(File.ReadAllText(path2));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+            }
+
+            else if (a == "3")
+            {
+                Console.WriteLine(File.ReadAllText(path3));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+            }
+
+            else if (a == "4")
+            {
+                Console.WriteLine(File.ReadAllText(path4));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+            }
+
+            else if (a == "5")
+            {
+                Console.WriteLine(File.ReadAllText(path5));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+            }
+            else
+            {
+                Console.WriteLine(" Enter a valid choice!");
+            }
+
+        }
+
+        //--------------------------------------------------------------------------------------------
+        public void orderName(string cuisine, string order, string later_order)
+        {
+            if (cuisine == "1")         //path1 is pakistani cuisine
+            {
+                string[] line = File.ReadAllLines(path1);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (order != null)
+                    {
+                        //Console.WriteLine(" in menu class method 1");
+                        string sub_name = line[j].Substring(0, 22);
+                        if (sub_name.Contains(order))
+                        {
+                            string[] later = line[j].Split('.');
+                            later_order = later[0];
+                            this.later_order = later_order;
+                            order = line[j].Substring(4, 22);
+                            this.order = order;
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            Console.WriteLine(" Your order is not in the list");
+                            order = null;
+                            this.order = order;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            else if (this.cuisine == "2")
+            {
+                string[] line = File.ReadAllLines(path2);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (this.order != null)
+                    {
+                        string sub_name = line[j].Substring(0, 18);
+                        if (sub_name.Contains(this.order))
+                        {
+                            string[] later = line[j].Split('.');
+                            this.later_order = later[0];
+                            this.order = line[j].Substring(4, 18);
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            Console.WriteLine(" Your order is not in the list");
+                            this.order = null;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            else if (this.cuisine == "3")
+            {
+                string[] line = File.ReadAllLines(path3);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (this.order != null)
+                    {
+                        string sub_name = line[j].Substring(0, 30);
+                        if (sub_name.Contains(this.order))
+                        {
+                            string[] later = line[j].Split('.');
+                            this.later_order = later[0];
+                            this.order = line[j].Substring(4, 30);
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            Console.WriteLine(" Your order is not in the list");
+                            this.order = null;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            else if (this.cuisine == "4")
+            {
+                string[] line = File.ReadAllLines(path4);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (this.order != null)
+                    {
+                        string sub_name = line[j].Substring(0, 28);
+                        if (sub_name.Contains(this.order))
+                        {
+                            string[] later = line[j].Split('.');
+                            this.later_order = later[0];
+                            this.order = line[j].Substring(3, 28);
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            Console.WriteLine(" Your order is not in the list");
+                            this.order = null;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            else if (this.cuisine == "5")
+            {
+                string[] line = File.ReadAllLines(path5);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (this.order != null)
+                    {
+                        string sub_name = line[j].Substring(0, 48);
+                        if (sub_name.Contains(this.order))
+                        {
+                            string[] later = line[j].Split('.');
+                            this.later_order = later[0];
+                            this.order = line[j].Substring(4, 48);
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            Console.WriteLine(" Your order is not in the list");
+                            this.order = null;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+        }
+
+        //------------------------------------------------------------------------------------------------------------
+        public void orderPrice(string cuisine, string order, int price)
+        {
+            if (cuisine == "1")    //path1 is pakistani cuisine
+            {
+                string[] line = File.ReadAllLines(path1);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (order != null)
+                    {
+                        string sub_name = line[j];
+                        string[] new_order = sub_name.Split('(');
+                        if (new_order[0].Contains(order))
+                        {
+                            string pricenum = new_order[1].Substring(3, 3);
+                            this.price = Convert.ToInt32(pricenum);
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            this.price = price;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            else if (this.cuisine == "2")
+            {
+                string[] line = File.ReadAllLines(path2);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (this.order != null)
+                    {
+                        string sub_name = line[j];
+                        string[] new_order = sub_name.Split('(');
+                        if (new_order[0].Contains(order))
+                        {
+                            string pricenum = new_order[1].Substring(3, 3);
+                            this.price = Convert.ToInt32(pricenum);
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            this.price = 0;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            else if (this.cuisine == "3")
+            {
+                string[] line = File.ReadAllLines(path3);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (this.order != null)
+                    {
+                        string sub_name = line[j];
+                        string[] new_order = sub_name.Split('(');
+                        if (new_order[0].Contains(order))
+                        {
+                            string pricenum = new_order[1].Substring(3, 3);
+                            this.price = Convert.ToInt32(pricenum);
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            this.price = 0;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            else if (this.cuisine == "4")
+            {
+                string[] line = File.ReadAllLines(path4);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (this.order != null)
+                    {
+                        string sub_name = line[j];
+                        string[] new_order = sub_name.Split('(');
+                        if (new_order[0].Contains(order))
+                        {
+                            string pricenum = new_order[1].Substring(3, 3);
+                            this.price = Convert.ToInt32(pricenum);
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            this.price = 0;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            else if (this.cuisine == "5")
+            {
+                string[] line = File.ReadAllLines(path5);
+
+                for (int j = 0; j <= line.Length - 1; j++)
+                {
+                    if (this.order != null)
+                    {
+                        string sub_name = line[j];
+                        string[] new_order = sub_name.Split('[');
+                        if (new_order[0].Contains(order))
+                        {
+                            string pricenum = new_order[1].Substring(3, 3);
+                            this.price = Convert.ToInt32(pricenum);
+                            break;
+                        }
+                        else if (j == line.Length - 1)
+                        {
+                            this.price = 0;
+                            break;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                }
+            }
+        }
+
+        //----------------------------------------------------------------------------------------------------------
+        public void orderRemove(string[] foodName, int[] foodPrice, int[] later_order, int removen)
+        {
+            for (int i = 0; i <= foodName.Length - 1; i++)
+            {
+                if ((later_order[i] == removen) && (foodName[i] != null) && (foodPrice[i] != 0))
+                {
+                    Console.WriteLine(" You removed " + foodName[i]);
+                    foodName[i] = null;
+                    foodPrice[i] = 0;
+                    break;
+                }
+                else if (i == foodName.Length - 1)
+                {
+                    Console.WriteLine(" Sorry but you did not order this food item.");
+                    break;
+                }
+                else
+                {
+                    continue;
+                }
+            }
+        }
+
+
+        public void printBill(string[] foodName, int[] foodPrice)
+        {
+            
+            FileStream stream = new FileStream(pathbill, FileMode.Create, FileAccess.Write);
+            using (StreamWriter s = new StreamWriter(stream))
+            {
+                int sum = 0;
+                int numfood = foodPrice.Length;
+
+                for (int i = 0; i <= foodPrice.Length - 1; i++)
+                {
+                    sum += foodPrice[i];
+                }
+
+                if (sum != 0)
+                {
+                    s.WriteLine("==================================================================");
+                    s.WriteLine(" Food Item Name \t Food Item Price");
+                    for (int i = 0; i <= foodName.Length - 1; i++)
+                    {
+                        if ((foodName[i] != null) && (foodPrice[i] != 0))
+                        {
+                            s.WriteLine(" " + foodName[i] + "\t" + foodPrice[i]);
+                        }
+                    }
+                    double gst;
+                    bill = Convert.ToDouble(sum);
+                    gst = sum * 0.1;
+                    this.bill += gst;
+                    s.WriteLine(" \t\t Customer Name : " + cu.getName());
+                    s.WriteLine(" \t\t Customer Phone Number : " + cu.getPhone() + "\n");
+                    s.WriteLine(" \t\t Employee Number " + em.waiter);
+                    s.WriteLine(" \t\t Including 10% tax Rs." + gst + "/-");
+                    s.WriteLine(" \t\t Total Amount is Rs." + this.bill + "/-");
+                }
+                else
+                {
+                    Console.WriteLine("======================================");
+                    Console.WriteLine(" Please Order something then print for bill");
+                }
+            }
+            stream.Close();
+
+            stream = new FileStream(pathbill, FileMode.Open, FileAccess.Read);
+            string line = "";
+            using (StreamReader s = new StreamReader(stream))
+            {
+                while ((line = s.ReadLine()) != null)
+                {
+                    Console.WriteLine(line);
+                }
+            }
+            stream.Close();
+
+            for (int i = 0; i <= temp_order.Length - 1; i++)
+            {
+                if (temp_order[i] != null)
+                {
+                    temp_order[i] = null;
+                    temp_price[i] = 0;
+                }
+            }
+        }
+    }
+//-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+abstract class Customer
+    {
+        private string name;
+        private string phone;
+        public int waiter;
+
+        public Customer()
+        {
+            name = "customer name";
+            phone = "11111111111";
+            waiter = 1;
+        }
+
+        public abstract void empNum(int waiter);
+        //----------------------------------------------------------------------------------------------------------------
+        public bool setName(string name)
+        {
+            if ((name != null) && (name != "") && (name != " ") /*&& (String.IsNullOrEmpty(name) == true)*/)
+            {
+                this.name = name;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        //----------------------------------------------------------------------------------------------------------------
+        public string getName()
+        {
+            return name;
+        }
+
+        //----------------------------------------------------------------------------------------------------------------
+        public bool setPhone(string phone)
+        {
+            //try
+            //{
+            //    long checkphone = Convert.ToInt32(phone);
+            //}
+            //catch(Exception e)
+            //{
+            //    //Console.WriteLine(" The error reason : " + e);
+            //    //Console.WriteLine(" Enter appropriate phone number");
+            //    return false;
+            //}
+            //if((phone >= 0) && (phone <= 9999999999))
+            if ((phone != null) && (phone != "") && (phone != " ") /*&& (String.IsNullOrEmpty(phone) == true)*/)
+            {
+                this.phone = phone;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        //----------------------------------------------------------------------------------------------------------------
+        public string getPhone()
+        {
+            return phone;
+        }
+    }
+//-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+class Employee : Customer
+    { 
+        public override void empNum(int waiter)
+        {
+            if (waiter % 5 == 0)
+            {
+                this.waiter = 1;
+            }
+            else
+            {
+                if (waiter % 5 != 0)
+                {
+                    waiter++;
+                    this.waiter = waiter;
+                }
+            }
+        }
+    }

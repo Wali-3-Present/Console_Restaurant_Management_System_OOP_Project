@@ -1,0 +1,101 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.IO;
+
+namespace oopproject0
+{
+    class menu
+    {
+        public string path = "c:/oop/data.txt";
+        public string path1 = "c:/oop/pak.txt";
+        public string path2 = "c:/oop/indian.txt";
+        public string path3 = "c:/oop/CHINESE.txt";
+        public string path4 = "c:/oop/italian.txt";
+        public string path5 = "c:/oop/turkish.txt";
+        public int data;
+      
+
+        public menu()
+        {
+           
+           Console.WriteLine(File.ReadAllText(path));
+            Console.WriteLine();
+            Console.WriteLine("Which Cuisine Do You Prefer Today..");
+            
+        }
+        public menu(int a)
+        {
+            this.data = a;
+            if (a==1)
+            {
+              
+                Console.WriteLine(File.ReadAllText(path1));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+
+            }
+           else if (a == 2)
+            {
+                Console.WriteLine(File.ReadAllText(path2));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+            }
+
+            else if (a == 3)
+            {
+                Console.WriteLine(File.ReadAllText(path3));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+            }
+
+            else if (a == 4)
+            {
+                Console.WriteLine(File.ReadAllText(path4));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+            }
+
+            else if (a == 5)
+            {
+                Console.WriteLine(File.ReadAllText(path5));
+                Console.WriteLine();
+                Console.WriteLine("what would you like to eat");
+            }
+
+        }
+        
+        // make arr, in which when you type 1 on user input, gets the data from pak.txt file and put that 1 index element in arr
+        //0 inndex.
+
+        //How to get 1 index value from pak.txt, do rnd of how to read elemt from a file and find a specific text in it
+       
+
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            menu a = new menu();
+            int z = Convert.ToInt32(Console.ReadLine());
+            menu b = new menu(z);
+            //isme jo bhi order done ho jae ga uska ap aik array to bnao ge wo is menu call krdena(e.g deklo)
+            string[] abc = {"karahi","biryani"};
+            
+            Console.WriteLine("order..");
+          
+            string path = "c:/oop/order.txt";
+            using (FileStream fs=new FileStream(path,FileMode.Open,FileAccess.Write))
+            {
+                using (StreamWriter sa=new StreamWriter(fs,Encoding.UTF8))
+                {
+                    sa.WriteLine(abc[1]);
+                }
+            }
+           
+            Console.ReadLine();
+        }
+    }
+}
